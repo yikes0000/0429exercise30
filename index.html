@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 互動事件練習</title>
+    <style>
+        /* --- CSS: 網頁的外觀 (皮膚) --- */
+        
+        /* 最外層的灰色邊框容器 */
+        .container {
+            border: 1px solid #b0b0b0; /* 灰色邊框 */
+            width: 150px;
+            padding: 20px;
+            text-align: center;      /* 讓裡面的文字和按鈕置中 */
+            font-family: 'Times New Roman', Times, serif; /* 模擬圖中的襯線字體 */
+            margin: 50px;            /* 讓區塊不要貼緊螢幕邊緣 */
+        }
+
+        /* 文字的初始樣式 */
+        #dynamicText {
+            font-size: 24px;
+            color: black;            /* 初始顏色為黑色 */
+            margin-bottom: 20px;     /* 與下方按鈕保持距離 */
+            /* 加上漸變效果，讓顏色切換時不會太生硬 (可選) */
+            transition: color 0.3s; 
+        }
+
+        /* 按鈕的基本樣式 */
+        #actionBtn {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            padding: 4px 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="dynamicText">Hello</div>
+        
+        <button id="actionBtn">Button</button>
+    </div>
+
+    <script>
+        // 步驟 1：先請 JavaScript 把畫面上的「文字」和「按鈕」找出來，並存成變數
+        const myText = document.getElementById('dynamicText');
+        const myButton = document.getElementById('actionBtn');
+
+        // 步驟 2：實作圖片中的「Mouse over」事件
+        // 告訴按鈕：當有人把滑鼠移到你身上 (mouseover) 時，執行大括號裡面的動作
+        myButton.addEventListener('mouseover', function() {
+            myText.style.color = 'magenta'; // 將文字的 CSS 顏色改成洋紅色
+        });
+
+        // (補充實作) 圖片沒畫出來，但通常滑鼠移開時顏色要變回來
+        myButton.addEventListener('mouseout', function() {
+            myText.style.color = 'black';   // 將文字顏色恢復成黑色
+        });
+
+        // 步驟 3：實作圖片中的「Mouse click」事件
+        // 告訴按鈕：當有人點擊你 (click) 時，執行大括號裡面的動作
+        myButton.addEventListener('click', function() {
+            myText.textContent = 'Mouse Click'; // 將文字內容替換掉
+        });
+    </script>
+
+</body>
+</html>
